@@ -10,6 +10,71 @@ This repository contains the source script to generate the distribution out of a
 
 FullPageOS started as a fork from `OctoPi <https://github.com/guysoft/OctoPi>`_, but then joined the distros that use `CustomPiOS <https://github.com/guysoft/CustomPiOS>`_.
 
+Gremlin Display edition
+-----------------------
+
+This is **Gremlin Display's copy** of FullPageOS. It turns a Raspberry Pi into a poster screen:
+plug it into a TV, turn it on, and it goes straight to your Gremlin Display posters every time.
+The original project is `guysoft/FullPageOS <https://github.com/guysoft/FullPageOS>`_ by Guy Sheffer.
+All credit for FullPageOS goes there.
+
+What we did here
+~~~~~~~~~~~~~~~~
+
+* **2026-12-25:** Made this copy (fork) so a change in the original project can't break our guide.
+  We take their updates only after testing them on real Pis.
+* **2026-12-25:** Pinned the image we use as the release
+  `gremlin-0.14.0 <https://github.com/Jerry2d3d/FullPageOS/releases/tag/gremlin-0.14.0>`_.
+  It is the official FullPageOS 0.14.0 image, unchanged (Raspberry Pi OS Bookworm, armhf lite).
+  MD5: ``d09712a482beeb2bc5334dd9ccfced90``.
+* **2026-12-25:** Added this section to the README.
+* **Planned:** a Gremlin Display build of the image that opens Gremlin Display by itself, hides the mouse
+  arrow, keeps the screen awake and asks you to set your own password.
+
+What it works on
+~~~~~~~~~~~~~~~~
+
+==========================  ==========================================================
+Raspberry Pi                Notes
+==========================  ==========================================================
+Pi 5                        Best for video posters
+Pi 4 / Pi 400               Good for picture and video posters
+Pi 3 (B / B+)               Picture posters; short videos are OK
+Pi Zero 2 W                 Picture posters. Only 512 MB of memory, so video can stutter
+                            and it is slower to start. Needs a mini-HDMI adapter.
+==========================  ==========================================================
+
+The card image includes the start-up files for all of these. We are testing each one on real hardware.
+Pi 1, Pi 2 and the first Pi Zero / Zero W are not supported.
+
+You also need: a microSD card (8 GB or larger), the right power supply for your Pi, an HDMI cable,
+and a computer to set up the card.
+
+How to install it on a Raspberry Pi
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. **Download** ``fullpageos-0.14.0-armhf-lite.zip`` from our
+   `gremlin-0.14.0 release <https://github.com/Jerry2d3d/FullPageOS/releases/tag/gremlin-0.14.0>`_.
+#. **Write the card:** install `Raspberry Pi Imager <https://www.raspberrypi.com/software/>`_.
+   Choose your Pi → **Choose OS** → **Use custom** → pick the zip → choose your SD card → **Next**.
+   When it asks about OS customisation, choose **No** (the settings go in files on the card instead).
+   Then **Write**.
+#. **Set the web page:** take the card out and put it back in. Open the small drive called **bootfs**.
+   Open ``fullpageos.txt`` in Notepad, replace the line inside with
+   ``https://www.gremlindisplay.com/tv`` and save.
+#. **Set Wi-Fi** (skip this if you plug in a network cable): on the same drive, open
+   ``wifi.nmconnection``. Remove the ``#`` at the start of every line below the first one, then put
+   your Wi-Fi name after ``ssid=`` and your Wi-Fi password after ``psk=``. Save, then eject the card.
+#. **Start it:** put the card in the Pi, plug in the TV and a USB keyboard, then the power.
+   The first start takes a few minutes. Then the TV shows the Gremlin Display code box.
+#. **Pair it:** in Gremlin Display, open **Screens** and click **Share** on the screen you want. Type the
+   6-character code it shows on the Pi's keyboard. The posters start. Unplug the keyboard. From now on it goes straight to the posters
+   every time you turn it on.
+#. **Change the password** (do this if other people use your network): the Pi's login is
+   ``pi`` / ``raspberry``. From your computer run ``ssh pi@fullpageos.local``, then ``passwd``.
+
+The full guide, with pictures, is on Gremlin Display's **How to** page.
+
 Donate
 ------
 FullPageOS is 100% free and open source and maintained by Guy Sheffer. If it's helping your life, your organisation or makes you happy, please consider making a donation. It means I can code more and worry less about my balance. Any amount counts.
