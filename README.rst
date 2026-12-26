@@ -28,8 +28,12 @@ What we did here
   It is the official FullPageOS 0.14.0 image, unchanged (Raspberry Pi OS Bookworm, armhf lite).
   MD5: ``d09712a482beeb2bc5334dd9ccfced90``.
 * **2026-12-25:** Added this section to the README.
-* **Planned:** a Gremlin Display build of the image that opens Gremlin Display by itself, hides the mouse
-  arrow, keeps the screen awake and asks you to set your own password.
+* **2026-12-26:** Release
+  `gremlin-0.14.0-gd1 <https://github.com/Jerry2d3d/FullPageOS/releases/tag/gremlin-0.14.0-gd1>`_:
+  the same 0.14.0 image with one change. The card opens ``https://www.gremlindisplay.com/tv`` by itself,
+  so there is no web page to type in. Future builds from this copy open it too
+  (``src/modules/fullpageos/filesystem/boot/fullpageos.txt``).
+* **Planned:** hide the mouse arrow, keep the screen awake and ask you to set your own password.
 
 What it works on
 ~~~~~~~~~~~~~~~~
@@ -53,16 +57,14 @@ and a computer to set up the card.
 How to install it on a Raspberry Pi
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. **Download** ``fullpageos-0.14.0-armhf-lite.zip`` from our
-   `gremlin-0.14.0 release <https://github.com/Jerry2d3d/FullPageOS/releases/tag/gremlin-0.14.0>`_.
+#. **Download** ``gremlin-display-pi-0.14.0-gd1.zip`` from our
+   `gremlin-0.14.0-gd1 release <https://github.com/Jerry2d3d/FullPageOS/releases/tag/gremlin-0.14.0-gd1>`_.
 #. **Write the card:** install `Raspberry Pi Imager <https://www.raspberrypi.com/software/>`_.
    Choose your Pi → **Choose OS** → **Use custom** → pick the zip → choose your SD card → **Next**.
    When it asks about OS customisation, choose **No** (the settings go in files on the card instead).
    Then **Write**.
-#. **Set the web page:** take the card out and put it back in. Open the small drive called **bootfs**.
-   Open ``fullpageos.txt`` in Notepad, replace the line inside with
-   ``https://www.gremlindisplay.com/tv`` and save.
-#. **Set Wi-Fi** (skip this if you plug in a network cable): on the same drive, open
+#. **Set Wi-Fi** (skip this if you plug in a network cable): take the card out and put it back in.
+   Open the small drive called **bootfs**, then open
    ``wifi.nmconnection``. Remove the ``#`` at the start of every line below the first one, then put
    your Wi-Fi name after ``ssid=`` and your Wi-Fi password after ``psk=``. Save, then eject the card.
 #. **Start it:** put the card in the Pi, plug in the TV and a USB keyboard, then the power.
@@ -72,6 +74,9 @@ How to install it on a Raspberry Pi
    every time you turn it on.
 #. **Change the password** (do this if other people use your network): the Pi's login is
    ``pi`` / ``raspberry``. From your computer run ``ssh pi@fullpageos.local``, then ``passwd``.
+
+The card already opens ``https://www.gremlindisplay.com/tv``. To show a different page, open
+``fullpageos.txt`` on the **bootfs** drive and change the line inside.
 
 The full guide, with pictures, is on Gremlin Display's **How to** page.
 
